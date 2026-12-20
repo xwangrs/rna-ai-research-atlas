@@ -1,0 +1,2147 @@
+{
+  "focus_graph": {
+    "nodes": [
+      {
+        "id": "root",
+        "kind": "root",
+        "tone": "base",
+        "title": "理解并调控 RNA 的功能",
+        "body": "给定序列和细胞环境，能否预测一条 RNA 会做什么？如果改变一个碱基或一种条件，它的作用又会怎样变？",
+        "hint": "选择阅读路线",
+        "lead": "一条 RNA 的局部序列相同，远处的序列却可能改变它与谁配对，甚至影响它怎样发挥功能。Lennart 从这里切入。他先看 AI 用了哪些线索，再问这些线索能否预测同一位点在不同片段中的实测变化。",
+        "refs": [
+          "distal",
+          "ire",
+          "girelli"
+        ],
+        "related": [
+          "l-start",
+          "f-struct",
+          "ferritin",
+          "focus"
+        ],
+        "k": "RNA 预测的终极目的",
+        "insight": [
+          "最重要的检验",
+          "模型能否在没见过的序列和环境里，预测一次改变会让功能增强、减弱还是保持不变？进一步，模型提出的改变能否带来预期结果？"
+        ]
+      },
+      {
+        "id": "what",
+        "kind": "branch",
+        "tone": "teal",
+        "title": "会发生什么？",
+        "body": "RNA 会去哪里、存在多久，又会产生什么作用？",
+        "hint": "",
+        "lead": "先确定预测的对象、条件和时间范围。同一条 mRNA 的半衰期、核糖体负载和一天内的蛋白产量可能给出不同的排序。",
+        "refs": [
+          "helix",
+          "utr",
+          "persist"
+        ],
+        "related": [
+          "f-impact"
+        ],
+        "k": "01　预测命运与功能",
+        "insight": [
+          "AI 要预测什么",
+          "先把“功能”写成可测的量。例如在特定细胞里，给定初始 mRNA 数量，预测接下来 24 小时合成的蛋白总量。"
+        ],
+        "index_refs": [
+          "splice",
+          "loc",
+          "ribonn",
+          "mirbind",
+          "mir",
+          "life",
+          "saluki",
+          "opt"
+        ]
+      },
+      {
+        "id": "why",
+        "kind": "branch",
+        "tone": "blue",
+        "title": "为什么会这样？",
+        "body": "哪些折叠状态和分子相互作用决定了功能？",
+        "hint": "",
+        "lead": "同一个实验读数可能有多种分子解释。要区分它们，可以依次核对配对、构象占比、结合和功能是否按假说共同变化。",
+        "refs": [
+          "dms3d",
+          "m6"
+        ],
+        "related": [
+          "l-end",
+          "f-junction",
+          "focus"
+        ],
+        "k": "02　解释分子机制",
+        "insight": [
+          "怎样分辨机制",
+          "对同一组未见过的变化，比较直接从序列预测功能的模型与显式预测结构、结合再预测功能的模型。若后者更准，还需独立核对中间状态，才能判断解释是否可信。"
+        ],
+        "index_refs": [
+          "dreem",
+          "ri",
+          "rho"
+        ]
+      },
+      {
+        "id": "change",
+        "kind": "branch",
+        "tone": "plum",
+        "title": "改变后会怎样？",
+        "body": "能否预见一次改变的后果，进而设计出具有预期功能的 RNA？",
+        "hint": "",
+        "lead": "把已知条件下的预测推进一步，先预测改变方向和幅度，再检验这些规律是否足以支持反向设计。达到指定折叠和实现指定功能需要各自的证据。",
+        "refs": [
+          "depend",
+          "pythia",
+          "girelli"
+        ],
+        "related": [
+          "l-start",
+          "window",
+          "perturb",
+          "inverse",
+          "ferritin"
+        ],
+        "k": "03　预测变化与反向设计",
+        "insight": [
+          "如何知道模型学到了规律",
+          "分别留出新的序列家族和新的细胞环境，再测试两者同时改变的情况。只看随机划分，难以分辨模型能否在新条件下预测改变。"
+        ]
+      },
+      {
+        "id": "perturb",
+        "kind": "question",
+        "tone": "plum",
+        "title": "扰动与泛化",
+        "body": "改一个碱基、换一个片段或换一种细胞，模型还能预测变化吗？",
+        "hint": "",
+        "lead": "三种改变需要不同的对照。Lennart 改变片段范围，比较原 RNA 上同一位置的测量。单碱基替换和更换细胞环境则是另外两类问题。",
+        "refs": [
+          "depend",
+          "sz",
+          "pythia",
+          "cell"
+        ],
+        "related": [
+          "window",
+          "l-types",
+          "variant",
+          "context",
+          "ferritin"
+        ],
+        "k": "",
+        "insight": [
+          "未解问题",
+          "模型即使在两种细胞中都能预测表达量，也可能无法预测某个变异在哪种细胞中效应更强。怎样让模型学到这种相互作用？"
+        ]
+      },
+      {
+        "id": "inverse",
+        "kind": "question",
+        "tone": "plum",
+        "title": "反向设计",
+        "body": "给定一种结构或活性，能否找到满足要求的序列？",
+        "hint": "",
+        "lead": "设计问题把目标与输入对调。对候选序列，最终应测量最初指定的指标，并与独立基线比较。",
+        "refs": [
+          "rhoagent",
+          "rfam"
+        ],
+        "related": [
+          "f-agent",
+          "knot",
+          "ribozyme",
+          "what"
+        ],
+        "k": "",
+        "insight": [
+          "未解问题",
+          "当多个候选都能形成目标结构时，模型还能把真正具有目标活性的候选排在前面吗？"
+        ]
+      },
+      {
+        "id": "variant",
+        "kind": "study",
+        "tone": "plum",
+        "title": "单碱基变异效应",
+        "body": "一个碱基改变，会增强还是削弱蛋白结合？",
+        "hint": "Pythia · 2026 预印本",
+        "lead": "Pythia 和核苷酸依赖图从不同角度追踪输入改变后的模型响应。要把预测与生物效应联系起来，需要独立的结合或结构测量。",
+        "refs": [
+          "pythia",
+          "depend",
+          "deep",
+          "girelli"
+        ],
+        "related": [
+          "l-signal",
+          "ferritin",
+          "why"
+        ],
+        "k": ""
+      },
+      {
+        "id": "context",
+        "kind": "study",
+        "tone": "plum",
+        "title": "跨环境预测",
+        "body": "同一条 RNA 换到不同环境，折叠和功能还会相同吗？",
+        "hint": "Wang 等 · 2026",
+        "lead": "细胞里的构象分布可能不同于体外。在细胞中预测剪接时，RNA 结合蛋白的表达量提供了另一类环境信息。",
+        "refs": [
+          "smprobe",
+          "helix",
+          "pause",
+          "rous",
+          "cell"
+        ],
+        "related": [
+          "f-impact",
+          "what",
+          "focus"
+        ],
+        "k": ""
+      },
+      {
+        "id": "knot",
+        "kind": "study",
+        "tone": "plum",
+        "title": "指定折叠结构",
+        "body": "AI 设计出的新序列能否形成指定的 RNA 折叠？",
+        "hint": "RFDpoly · 2026",
+        "lead": "RFDpoly 用 RibonanzaNet 等模型筛选，随后实验核查。另一项针对 RNA 假结的研究展示了怎样用独立证据检验具体配对。",
+        "refs": [
+          "rfd",
+          "pseu",
+          "nucleo"
+        ],
+        "related": [
+          "f-rfd",
+          "l-rescue",
+          "why",
+          "ribozyme"
+        ],
+        "k": ""
+      },
+      {
+        "id": "ribozyme",
+        "kind": "study",
+        "tone": "plum",
+        "title": "指定催化功能",
+        "body": "生成的新 RNA 能催化反应吗？",
+        "hint": "RhoAgent · 2026",
+        "lead": "RhoAgent 利用实验反馈迭代设计候选。以核酶为例，关键是候选能否催化指定反应。",
+        "refs": [
+          "rhoagent",
+          "rfam"
+        ],
+        "related": [
+          "f-agent",
+          "knot",
+          "what"
+        ],
+        "k": ""
+      },
+      {
+        "id": "ferritin",
+        "kind": "branch",
+        "tone": "teal",
+        "title": "缺铁时，为什么少合成铁蛋白？",
+        "body": "铁蛋白帮助细胞储存铁。铁调控蛋白（IRP）可以结合铁蛋白轻链 mRNA 上的一段茎环，影响铁蛋白的合成。",
+        "hint": "认识 IRE 与 IRP",
+        "lead": "这段不编码蛋白的茎环叫铁响应元件（IRE），识别它的蛋白叫铁调控蛋白（IRP）。调控蛋白结合后会妨碍翻译起始。这里用两个研究对照环境与序列的影响。",
+        "refs": [
+          "ire",
+          "girelli"
+        ],
+        "related": [
+          "what",
+          "why"
+        ],
+        "k": "一个真实的调控系统"
+      },
+      {
+        "id": "low",
+        "kind": "event",
+        "tone": "teal",
+        "title": "细胞缺铁",
+        "body": "IRP 结合到 mRNA 的这段茎环上，阻碍翻译起始。",
+        "hint": "缺铁时的结合",
+        "lead": "铁调控蛋白结合在 5′ 非翻译区，阻碍翻译起始。这一步涉及 RNA 与蛋白之间的识别。",
+        "refs": [
+          "ire",
+          "girelli"
+        ],
+        "related": [
+          "why"
+        ],
+        "k": "原序列 · 低铁"
+      },
+      {
+        "id": "high",
+        "kind": "event",
+        "tone": "blue",
+        "title": "补充铁后",
+        "body": "IRP 对这段 RNA 的结合减弱，翻译抑制随之缓解。",
+        "hint": "补铁后的响应",
+        "lead": "相比缺铁状态，更多轻链铁蛋白 mRNA 进入多核糖体组分。",
+        "refs": [
+          "ire"
+        ],
+        "related": [
+          "what"
+        ],
+        "k": "原序列 · 铁供应恢复"
+      },
+      {
+        "id": "mut",
+        "kind": "event",
+        "tone": "plum",
+        "title": "环区一个碱基改变",
+        "body": "研究者在一种天然变异中发现，原有的 IRP 结合在体外消失。",
+        "hint": "天然变异的证据",
+        "lead": "变异出现在调控区。即便蛋白质编码序列没有改变，细胞合成这种蛋白的量仍可能改变。",
+        "refs": [
+          "girelli"
+        ],
+        "related": [
+          "variant"
+        ],
+        "k": "变异序列 · 独立研究"
+      },
+      {
+        "id": "less",
+        "kind": "event",
+        "tone": "teal",
+        "title": "翻译受抑制",
+        "body": "细胞减少轻链铁蛋白的合成。",
+        "hint": "查看翻译证据",
+        "lead": "这一调控影响已有 mRNA 被翻译的程度。单独测量 mRNA 丰度容易漏掉这种变化。",
+        "refs": [
+          "ire"
+        ],
+        "related": [
+          "what"
+        ],
+        "k": "功能结果"
+      },
+      {
+        "id": "more",
+        "kind": "event",
+        "tone": "blue",
+        "title": "翻译恢复",
+        "body": "更多轻链铁蛋白 mRNA 进入多核糖体组分。",
+        "hint": "查看核糖体证据",
+        "lead": "与缺铁条件对照，可以看到同一段调控序列响应铁供应的能力。这个实验的直接读数是转录本在多核糖体组分中的分布。",
+        "refs": [
+          "ire"
+        ],
+        "related": [
+          "what"
+        ],
+        "k": "实验读数"
+      },
+      {
+        "id": "uncoupled",
+        "kind": "event",
+        "tone": "plum",
+        "title": "铁调控减弱",
+        "body": "携带者来源的培养细胞持续合成较多轻链铁蛋白。",
+        "hint": "查看细胞证据",
+        "lead": "这项研究把天然变异、体外结合与细胞中合成量联系起来。它与补铁研究相互补充，来自不同实验。",
+        "refs": [
+          "girelli"
+        ],
+        "related": [
+          "variant"
+        ],
+        "k": "功能结果"
+      },
+      {
+        "id": "challenge",
+        "kind": "end",
+        "tone": "base",
+        "title": "模型能预见调控失效吗？",
+        "body": "模型能否预测铁蛋白合成量如何随铁供应变化，以及变异后这种调节会减弱多少？",
+        "hint": "查看判断标准",
+        "lead": "给模型序列和铁条件，分别预测原序列与变异序列在两种铁条件下的翻译变化，再比较两种变化之差。只知道茎环形状或平均产量，还无法回答这个问题。这个检验由两篇独立研究启发，仍需在匹配条件下验证。",
+        "refs": [],
+        "related": [
+          "l-test",
+          "perturb",
+          "focus"
+        ],
+        "k": "待检验的 AI 问题"
+      },
+      {
+        "id": "focus",
+        "kind": "branch",
+        "tone": "blue",
+        "title": "什么是反应性？",
+        "body": "反应性表示一个位点与化学探针反应的强弱。取两个重叠的 RNA 片段，比较同一个腺苷 A 的 2A3 读数。",
+        "hint": "这个问题从何而来？",
+        "lead": "以同一条原 RNA 的同一位置为参照，可以把“不同 A 的反应性高低”和“同一个 A 的反应性变化”分开。下面是验证思路，Lennart 已有的观察与数值单独列在他的研究图中。",
+        "refs": [
+          "rnet",
+          "sz"
+        ],
+        "related": [
+          "l-start",
+          "l-match",
+          "why"
+        ],
+        "k": "RibonanzaNet · 研究切入点",
+        "insight": [
+          "把问题写成一个差值",
+          "对同一条原始 RNA 中的同一个 A，计算“片段二的反应性 − 片段一的反应性”。再看模型对这个差值的预测与实验有多接近。"
+        ]
+      },
+      {
+        "id": "repeat",
+        "kind": "event",
+        "tone": "teal",
+        "title": "差异能重复吗？",
+        "body": "先确定同一位置在两种片段中的实测差值，是否大于测量波动。",
+        "hint": "如何估计噪声？",
+        "lead": "独立重复测量能帮助区分测量噪声与真实差异。若只能用不同片段模拟重复，需要交代片段本身也变了，不能声称得到了直接的技术噪声估计。",
+        "refs": [],
+        "related": [
+          "l-types",
+          "shapeNote"
+        ],
+        "k": "第一步 · 观测"
+      },
+      {
+        "id": "score",
+        "kind": "event",
+        "tone": "blue",
+        "title": "模型预测对了吗？",
+        "body": "比较同一位置的实测差值与预测差值，分别检验方向和幅度。",
+        "hint": "如何评估预测？",
+        "lead": "总体误差可能主要来自不同位置之间的差异。先对每个原位点做配对比较，再按原 RNA 分组，避免重叠片段被当作独立样本。",
+        "refs": [
+          "sz"
+        ],
+        "related": [
+          "l-match",
+          "why"
+        ],
+        "k": "第二步 · 预测"
+      },
+      {
+        "id": "cause",
+        "kind": "event",
+        "tone": "plum",
+        "title": "变化来自哪里？",
+        "body": "片段边界、局部柔性和重新配对，都可能改变读数。",
+        "hint": "如何区分解释？",
+        "lead": "原来的配对被移除，和新片段形成另一种配对是不同假说。模型给出的结构概率可以用于提出假说，要确认配对变化仍需要独立结构证据。",
+        "refs": [
+          "merge",
+          "dms3d",
+          "shape"
+        ],
+        "related": [
+          "l-alt",
+          "why"
+        ],
+        "k": "第三步 · 机制"
+      },
+      {
+        "id": "noise",
+        "kind": "event",
+        "tone": "teal",
+        "title": "排除共用参照的影响",
+        "body": "两组差值若复用同一个有噪声的片段，可能产生虚假的相关性。",
+        "hint": "查看比较思路",
+        "lead": "例如两个差值都减去同一个带误差的参照值。即使真实变化互不相关，共用的误差也会同时进入两项。可用不共享片段的差值对，分别比较同类与不同类的上下文改变。这个比较检验变化的一致性，不能代替对同一处理的独立重复。",
+        "refs": [],
+        "related": [
+          "l-types",
+          "repeat"
+        ],
+        "k": "建议的对照"
+      },
+      {
+        "id": "basecheck",
+        "kind": "event",
+        "tone": "blue",
+        "title": "和简单预测比较",
+        "body": "对照“反应性不变”以及只看片段长度、距末端距离的模型。",
+        "hint": "查看判断标准",
+        "lead": "按原 RNA 留出测试数据并报告配对误差和分组置信区间。检查不同输入填充是否改变推断。若不能稳定超过简单基线，目前的证据不足以说明模型捕捉了额外规律。",
+        "refs": [
+          "efold",
+          "sz"
+        ],
+        "related": [
+          "l-test",
+          "score"
+        ],
+        "k": "建议的对照"
+      },
+      {
+        "id": "shapeNote",
+        "kind": "event",
+        "tone": "plum",
+        "title": "寻找独立证据",
+        "body": "在边界距离相近时，能否用独立结构信息解释剩下的变化？",
+        "hint": "查看假说边界",
+        "lead": "如果控制边界后差异消失，现有数据没有为重新配对提供额外支持。若仍有差异，再问独立测得的结构是否也按预期改变。即使配对得到支持，也仍需功能证据。",
+        "refs": [
+          "merge",
+          "shape"
+        ],
+        "related": [
+          "l-rescue",
+          "why"
+        ],
+        "k": "建议的对照"
+      },
+      {
+        "id": "bridge",
+        "kind": "end",
+        "tone": "base",
+        "title": "从读数到功能，还缺什么？",
+        "body": "还需在同一条 RNA 上检验，影响读数的分子变化是否也改变了蛋白质结合、剪接或翻译。",
+        "hint": "回到终极目的",
+        "lead": "反应性是可测的起点。若要把它连接到功能，需在同一系统中获得能区分机制的证据和相应功能读数。下面两项 2026 年研究分别涉及蛋白结合和长程配对。它们没有验证 Lennart 的窗口结果。",
+        "refs": [
+          "occupancy",
+          "distal",
+          "m6"
+        ],
+        "related": [
+          "l-test",
+          "f-impact",
+          "why",
+          "ferritin"
+        ],
+        "k": "仍需补上的证据"
+      },
+      {
+        "id": "window",
+        "kind": "study",
+        "tone": "gold",
+        "title": "序列背景依赖",
+        "hint": "Lennart 的研究",
+        "body": "同一条长 RNA 上的同一个 A，为什么在不同片段里会有不同的化学反应性？",
+        "lead": "Lennart 先问模型除了配对还学到了什么，再用同一位置的真实测量检验模型对远处序列的依赖。他现在追问的是，哪些位置只对某一类序列变化敏感。",
+        "refs": [
+          "sz",
+          "dms3d",
+          "depend"
+        ],
+        "related": [
+          "l-pair",
+          "l-match",
+          "focus"
+        ],
+        "insight": [
+          "研究目标",
+          "在一条没见过的 RNA 上，预测改变周围序列会影响哪些位置、影响多大，并分辨有多少变化能够由配对重排解释。"
+        ]
+      },
+      {
+        "id": "f-struct",
+        "kind": "front",
+        "tone": "teal",
+        "k": "structRFM · Nature · 11 月",
+        "title": "把配对关系加入预训练",
+        "body": "用 2,100 万对序列与结构数据预训练，同时学习整条 RNA、单个碱基和碱基对的表示。",
+        "lead": "知道模型训练时接触了哪些结构信息，才能判断测试时读出一种配对关系意味着什么。",
+        "refs": [
+          "struct",
+          "g6"
+        ],
+        "related": [
+          "f-loop",
+          "l-pair"
+        ],
+        "brief": "用 2,100 万对序列与结构预训练。"
+      },
+      {
+        "id": "f-loop",
+        "kind": "front",
+        "tone": "teal",
+        "k": "RiboLoop · 12 月 · 预印本",
+        "title": "追踪结构信息何时出现",
+        "body": "部分功能预测较早趋稳，二级结构预测却随计算轮次逐渐改善。",
+        "lead": "每一轮都使用相同参数。不同信息随计算轮次呈现不同变化，让人可以把“何时能读出”和“最后用到什么”分开。",
+        "refs": [
+          "rloop"
+        ],
+        "related": [
+          "l-pair",
+          "f-viz"
+        ],
+        "brief": "功能预测先趋稳，结构预测逐轮改善。"
+      },
+      {
+        "id": "f-viz",
+        "kind": "front",
+        "tone": "teal",
+        "k": "Vizsla · 12 月 · 预印本",
+        "title": "固定模型，改变读出方法",
+        "body": "冻结基础模型后，反复修订配对图能否提高准确度，取决于解码器怎样训练。",
+        "lead": "从一轮改到八轮时，两种训练方式得到了相反的结果。模型表示与读取表示的方法都可能影响最终表现。",
+        "refs": [
+          "viz",
+          "efold"
+        ],
+        "related": [
+          "l-pair",
+          "f-read"
+        ],
+        "brief": "解码器训练方式决定多轮修订能否提升精度。"
+      },
+      {
+        "id": "f-read",
+        "kind": "takeaway",
+        "tone": "teal",
+        "k": "Lennart 的问题 · 模型干预",
+        "title": "模型真用到了配对吗？",
+        "body": "削弱模型里的配对信息后，再看化学反应性预测是否变差。",
+        "lead": "Lennart 已做过一次相关干预。对同一种信息，读出检验其存在，干预追踪它对预测的影响。",
+        "refs": [],
+        "related": [
+          "l-pair",
+          "l-interpret"
+        ],
+        "brief": "削弱配对信息，反应性预测会变差吗？"
+      },
+      {
+        "id": "f-junction",
+        "kind": "front",
+        "tone": "blue",
+        "k": "Deenalattha 等 · NAR · 7 月",
+        "title": "配对相同，读数仍会不同",
+        "body": "在 7,500 个 RNA 构建体中，DMS 反应较强的标准配对常出现在结构连接处。",
+        "lead": "仅靠是否配对无法完整解释读数。堆叠、局部运动和可接近性都可能提供额外信息。",
+        "refs": [
+          "dms3d",
+          "mark"
+        ],
+        "related": [
+          "l-end",
+          "f-merge"
+        ],
+        "brief": "连接处的标准配对也可能有高 DMS 读数。"
+      },
+      {
+        "id": "f-merge",
+        "kind": "front",
+        "tone": "blue",
+        "k": "MERGE-RNA · NAR · 9 月",
+        "title": "从平均读数推断多种构象",
+        "body": "结合 DMS 测量与热力学模型，在核糖开关上找回了核磁共振观测到的构象变化。",
+        "lead": "同一序列可能以多种方式折叠。模型给出的是一组结构与各自占比，能否解释另一个系统需要另行验证。",
+        "refs": [
+          "merge",
+          "smprobe"
+        ],
+        "related": [
+          "l-alt",
+          "f-nucleo"
+        ],
+        "brief": "从 DMS 读数找回核磁共振观测到的构象变化。"
+      },
+      {
+        "id": "f-nucleo",
+        "kind": "front",
+        "tone": "blue",
+        "k": "Nucleo · 12 月 · 预印本",
+        "title": "用读数约束三维折叠",
+        "body": "模型可用化学读数约束折叠。研究者在 60 个困难目标上报告了整体三维精度提升。",
+        "lead": "这里的化学读数是可用的输入。结果反映整个系统的表现，不能把全部增益单独归给化学信息。",
+        "refs": [
+          "nucleo",
+          "limit"
+        ],
+        "related": [
+          "f-state",
+          "l-alt"
+        ],
+        "brief": "作者报告，60 个困难目标的整体三维精度提高。"
+      },
+      {
+        "id": "f-state",
+        "kind": "takeaway",
+        "tone": "blue",
+        "k": "Lennart 的问题 · 片段比较",
+        "title": "失去原配对后会怎样？",
+        "body": "若同一个 A 有机会与另一处配对，2A3 读数会不会只升高一点？",
+        "lead": "这是待检验的解释。DMS 与 2A3 测量不同的化学反应，三维结构模型也不等于真实片段的配对测量。",
+        "refs": [],
+        "related": [
+          "l-alt",
+          "l-match"
+        ],
+        "brief": "换个配对伙伴，2A3 读数是否只略微升高？"
+      },
+      {
+        "id": "f-gill",
+        "kind": "front",
+        "tone": "plum",
+        "k": "Gill 等 · Molecular Cell · 9 月",
+        "title": "远处序列也能影响表达",
+        "body": "在一种细菌系统中，相隔数百个碱基的区域可以配对，改变翻译起始和 mRNA 稳定性。",
+        "lead": "这是一条有独立生物学证据的远距离联系。模型对远处序列敏感时，还要逐步建立这样的实验证据。",
+        "refs": [
+          "distal",
+          "utr"
+        ],
+        "related": [
+          "l-signal",
+          "f-thurm"
+        ],
+        "brief": "细菌中，长程配对能改变翻译起始和 RNA 稳定性。"
+      },
+      {
+        "id": "f-thurm",
+        "kind": "front",
+        "tone": "plum",
+        "k": "Thurm 等 · NAR · 10 月",
+        "title": "从折叠追到蛋白结合",
+        "body": "在约 1,600 个发卡的研究中，由结构推断的蛋白结合比例能够预测特定体系的降解效率。",
+        "lead": "结构信息和功能终点在同一个系统内被比较，减少了把不同系统的结果拼在一起解释的风险。",
+        "refs": [
+          "occupancy",
+          "pythia"
+        ],
+        "related": [
+          "why",
+          "f-pause"
+        ],
+        "brief": "在该体系中，蛋白占据比例能预测降解效率。"
+      },
+      {
+        "id": "f-agent",
+        "kind": "front",
+        "tone": "gold",
+        "k": "RhoAgent · Nat. Biotechnol. · 11 月",
+        "title": "用功能实验检验设计",
+        "body": "在一个核酶案例中，最佳候选的切割效率约为专家截短版本的 6 倍。",
+        "lead": "明确功能目标之后，可以用实验反馈比较设计。这个倍数只对应论文的一个核酶及指定参照。",
+        "refs": [
+          "rhoagent",
+          "pseu"
+        ],
+        "related": [
+          "ribozyme",
+          "f-rfd"
+        ],
+        "brief": "一个核酶的最佳设计切割效率约为专家截短版的 6 倍。"
+      },
+      {
+        "id": "f-impact",
+        "kind": "takeaway",
+        "tone": "plum",
+        "k": "Lennart 的问题 · 功能后果",
+        "title": "哪些变化会影响功能？",
+        "body": "先预测新 RNA 上哪些位点会响应，再检验这些变化是否影响同一系统中的结合或表达。",
+        "lead": "这一目标晚于当前的窗口分析。现有实验主要给出化学反应性，不能直接回答下游功能是否改变。",
+        "refs": [],
+        "related": [
+          "l-test",
+          "l-signal",
+          "bridge"
+        ],
+        "brief": "位点响应能预测结合或表达变化吗？"
+      },
+      {
+        "id": "l-start",
+        "kind": "aim",
+        "tone": "gold",
+        "k": "Lennart 的研究 · 用 AI 发现 RNA 规律",
+        "title": "局部读数有多依赖远处序列？",
+        "body": "周围序列改变后，能否预测一条新 RNA 上哪些位置的反应性会变、变多少，并解释原因？",
+        "lead": "A 指腺苷。化学探针 2A3 可以测出 RNA 每个位置的反应性，RibonanzaNet 学习从序列预测这个读数。Lennart 从模型里寻找线索，再用实测数据检验这些线索能否解释 RNA 本身。图中数值来自合作交流，未独立复算。",
+        "refs": [
+          "rnet"
+        ],
+        "related": [
+          "l-pair",
+          "f-struct",
+          "focus"
+        ],
+        "insight": [
+          "如何读这张图",
+          "沿 01 到 05 读 Lennart 的实验。旁边的论文提供参照或其他解释，研究对象、探针和预测指标不完全相同。"
+        ],
+        "brief": "换一段周围序列，能否预测哪些位置会变、变多少，并解释原因？"
+      },
+      {
+        "id": "l-pair",
+        "kind": "step",
+        "tone": "teal",
+        "k": "01　Lennart · 模型干预",
+        "title": "RibonanzaNet 真的用到了配对信息吗？",
+        "body": "削弱第 3 层的配对相关信息后，反应性预测的平均绝对误差从 0.1184 升到 0.1253。",
+        "lead": "前几层可以逐渐读出哪些碱基彼此配对，随后可以从单个碱基的表示中读出它是否配对。干预第 3 层的一个方向后，预测误差上升约 5.8%，影响超过汇报中的 40 个匹配随机方向。在第 6 层只恢复一个配对方向，额外误差约减少 8%，恢复第 6 层的完整单碱基表示则约减少 64%。",
+        "refs": [],
+        "related": [
+          "l-interpret",
+          "l-end",
+          "f-read"
+        ],
+        "insight": [
+          "下一问",
+          "干预方向可能同时携带其他信息。即使知道一个 A 与 U 配对，又能解释它的多少反应性差异？"
+        ],
+        "brief": "削弱第 3 层配对信号，平均绝对误差从 0.1184 升至 0.1253。"
+      },
+      {
+        "id": "l-interpret",
+        "kind": "compare",
+        "tone": "teal",
+        "k": "RiboLoop · 2026.12 · 预印本",
+        "title": "读出信息之后，检验模型是否使用它",
+        "body": "RiboLoop 逐轮追踪结构信息。Lennart 则改变模型内部表示，观察最终预测是否受影响。",
+        "lead": "这两种方法回答不同问题。读出衡量信息是否存在，干预追踪某类信息对模型输出的影响。两者都不能单独证明 RNA 中的生物机制。",
+        "refs": [
+          "rloop",
+          "viz",
+          "g6"
+        ],
+        "related": [
+          "f-loop",
+          "l-pair"
+        ],
+        "brief": "RiboLoop 追踪信息，Lennart 再检验它对预测的影响。"
+      },
+      {
+        "id": "l-end",
+        "kind": "step",
+        "tone": "teal",
+        "k": "02　Lennart · 比较不同位置",
+        "title": "同是茎末端的 A，读数为何不同？",
+        "body": "预测与实测的相关系数在完整模型中为 0.66，在简单配对模型中为 0.38。近邻只能解释部分差异。",
+        "lead": "茎是两段 RNA 配对形成的区域。固定在茎末端的腺苷 A 后，Lennart 仍观察到 2A3 反应性差异。沿链向茎外看，相邻碱基不同，读数也有不同趋势。这里比较的是不同位置上的 A。",
+        "refs": [],
+        "related": [
+          "l-near",
+          "l-signal",
+          "why"
+        ],
+        "insight": [
+          "下一问",
+          "在保留局部茎环的情况下，改变更远的序列，预测还会变吗？"
+        ],
+        "brief": "与实测值的相关系数，完整模型 0.66，简单配对模型 0.38。"
+      },
+      {
+        "id": "l-near",
+        "kind": "compare",
+        "tone": "teal",
+        "k": "Deenalattha 等 · NAR · 2026.07",
+        "title": "先排除近邻结构的影响",
+        "body": "结构连接处的标准配对也可能有高 DMS 读数。Lennart 使用 2A3，仍需独立检验。",
+        "lead": "两种化学探针的读数不能直接互换。还需要问相邻碱基、附近的茎和环以及局部堆叠能解释多少差异。",
+        "refs": [
+          "dms3d",
+          "mark"
+        ],
+        "related": [
+          "l-end",
+          "f-junction"
+        ],
+        "brief": "配对位置也可能有高 DMS 读数，2A3 需独立检验。"
+      },
+      {
+        "id": "l-signal",
+        "kind": "step",
+        "tone": "blue",
+        "k": "03　Lennart · 改变模型输入",
+        "title": "远处的序列会影响模型判断吗？",
+        "body": "保留局部茎环，打乱其余序列后，预测与原实测值的相关系数从约 0.67 降到 0.40。",
+        "lead": "逐段恢复真实序列时，相邻螺旋能改善预测。较远区域的贡献有时需要组合起来才显现。这里改变的是模型输入，比较对象仍是原始实测读数。人工打乱也可能使输入偏离训练分布。",
+        "refs": [],
+        "related": [
+          "l-map",
+          "l-match",
+          "f-gill"
+        ],
+        "insight": [
+          "下一问",
+          "找一个有真实测量的对照，让同一个位置出现在两段不同的 RNA 中。预测与实测会一起变化吗？"
+        ],
+        "brief": "打乱茎环以外的序列，与原实测值的相关从约 0.67 降至 0.40。"
+      },
+      {
+        "id": "l-map",
+        "kind": "compare",
+        "tone": "blue",
+        "k": "Tomaz da Silva 等 · Nature Genetics · 2025.10",
+        "title": "把模型依赖变成可验证的线索",
+        "body": "基因组语言模型揭示了一些相距较远的位点之间的依赖。研究者通过实验确认了部分结构联系。",
+        "lead": "这项工作示范了如何从模型依赖走向生物学证据。它追踪输入替换后其他位置的碱基概率，Lennart 关注的是同一个 A 的探针读数。",
+        "refs": [
+          "depend",
+          "distal"
+        ],
+        "related": [
+          "l-signal",
+          "f-gill"
+        ],
+        "brief": "部分远距离依赖在结构实验中得到了验证。"
+      },
+      {
+        "id": "l-match",
+        "kind": "step",
+        "tone": "blue",
+        "k": "04　Lennart · 固定同一个 A",
+        "title": "同一个 A，哪段的实测变化更大？",
+        "body": "匹配缺失的配对并共用参照片段后，模型排序正确率为 61.6%。实测差值接近测量噪声。",
+        "lead": "同一条长 RNA 可以分成相互重叠的片段。同一位置的 A 没有变，但能与它相互作用的序列范围变了。以同一片段为参照，对照两个都失去原配对伙伴、且茎中缺失配对相同的片段，看模型能否排对实测变化的大小。共用参照、末端距离和测量误差都可能影响解释。",
+        "refs": [],
+        "related": [
+          "l-pad",
+          "l-alt",
+          "l-types",
+          "focus"
+        ],
+        "insight": [
+          "下一问",
+          "如果两次改变都保留原茎，或者都移除原配对伙伴，同一位置的反应会不会更一致？"
+        ],
+        "earlier": [
+          "为什么要比较变化幅度？先看 967 个位点的结果",
+          "早期比较的是同一位点的两个片段，一个含原配对伙伴，另一个不含。在 967 个位点上，RibonanzaNet 的均方误差比取平均的基线低 21.5%。与只预测方向、把变化幅度设为固定值的对照相比，预测幅度使均方误差降低了 16.5%。",
+          "接着，Lennart 问，幅度是否只取决于茎被切掉了多少。于是他限定缺失的配对相同，再比较两次变化的大小。61.6% 衡量这次排序的正确率，这组比较没有单独报告样本量。"
+        ],
+        "brief": "匹配缺失配对后，排序正确率 61.6%。实测差值接近噪声。"
+      },
+      {
+        "id": "l-pad",
+        "kind": "compare",
+        "tone": "blue",
+        "k": "Szikszai 等 · RNA · 2026.03",
+        "title": "只改计算填充，预测也会变化",
+        "body": "某些输入长度和侧翼设置会影响 RibonanzaNet 的误差。计算填充不会改变真实分子。",
+        "lead": "需要区分实验实际测量的片段、两端附加的真实序列，以及为了批量计算添加的填充。三者有不同的生物学含义。",
+        "refs": [
+          "sz",
+          "rnet"
+        ],
+        "related": [
+          "basecheck",
+          "l-match"
+        ],
+        "brief": "计算填充会改变模型输入，真实 RNA 保持不变。"
+      },
+      {
+        "id": "l-alt",
+        "kind": "aside",
+        "tone": "blue",
+        "k": "Lennart 的子集分析 · 机制待验证",
+        "title": "A 会换一个配对伙伴吗？",
+        "body": "全部 237 个位点未见明确关系。在远离边缘的 102 个位点中，替代配对概率越高，反应性增幅越小。",
+        "lead": "Lennart 用 ViennaRNA 估计替代配对概率。该子集内的反向关系在实测值和 RibonanzaNet 预测中都出现，并在四种折叠设置下可见。四种设置共享同一批观测，不能算作四次独立验证。位置筛选改变了样本组成。",
+        "refs": [
+          "merge"
+        ],
+        "related": [
+          "l-match",
+          "l-test",
+          "f-state"
+        ],
+        "insight": [
+          "仍然缺少什么",
+          "配对概率是计算估计。要判断 A 是否真的换了伙伴，仍需独立的结构信息及新 RNA 上的复核。"
+        ],
+        "brief": "237 个位点总体无明显关系。远离边缘的 102 个位点中，替代配对概率与反应性增幅负相关。"
+      },
+      {
+        "id": "l-types",
+        "kind": "step",
+        "tone": "plum",
+        "k": "05　Lennart · 比较两类改变",
+        "title": "敏感性取决于改变的类型吗？",
+        "body": "换一种窗口组合后，两次保留茎的响应相关系数为 0.31，两次移除伙伴为 0.25，混合为 0.05。",
+        "lead": "把覆盖同一个 A 的 RNA 片段称为窗口。移动窗口时，可以保留原茎，也可以去掉原配对伙伴。一个位置对前一种改变很敏感，对后一种也会敏感吗？",
+        "refs": [],
+        "related": [
+          "l-rescue",
+          "l-test",
+          "repeat"
+        ],
+        "insight": [
+          "可以判断到哪一步",
+          "第二套配对中，同类改变的相关系数高于混合改变，但第一套差距较小。现有结果提示值得区分扰动类型，尚不能断言差异显著。"
+        ],
+        "chart": "pairs",
+        "earlier": [
+          "为什么要区分改变的类型？先看 194 个位点的结果",
+          "最初的比较覆盖 118 条 RNA 的 194 个位点，共 551 组四窗口比较，来自 67 个序列簇。每组取两次等距离移动，一次保留茎，一次去掉原伙伴。",
+          "两次变化的绝对幅度在实验中相关较弱（r = 0.11），在模型输出中也接近零（r = −0.005），两个 95% 区间都包含零。这就引出了一个更窄的问题。两次改变属于同一类时，响应是否更一致？"
+        ],
+        "brief": "重组后，两次保留茎时 r 为 0.31，两次移除伙伴为 0.25，混合为 0.05。"
+      },
+      {
+        "id": "l-rescue",
+        "kind": "compare",
+        "tone": "plum",
+        "k": "Townley 等 · Science · 2026.08",
+        "title": "用独立证据检验配对解释",
+        "body": "假结设计研究检查了配对被破坏、再经补偿恢复时的结构信号。这样能检验具体的配对假说。",
+        "lead": "论文使用结构验证判断候选能否形成目标茎。Lennart 的窗口分析比较同一位置对不同片段的响应。两项研究的验证终点不同。",
+        "refs": [
+          "pseu",
+          "pythia",
+          "rfd"
+        ],
+        "related": [
+          "knot",
+          "l-test"
+        ],
+        "brief": "破坏配对再补偿恢复，检查结构信号是否也恢复。"
+      },
+      {
+        "id": "l-test",
+        "kind": "goal",
+        "tone": "plum",
+        "k": "下一项预测 · 研究建议",
+        "title": "这种规律能迁移到新 RNA 吗？",
+        "body": "能否在没见过的 RNA 上，预测哪类改变会让同一位点的 2A3 读数变化更大？",
+        "lead": "按原始 RNA 划分训练集和测试集，避免同一条长 RNA 的片段分散在两边。用不共用参照片段的两组比较，先检查同类改变的响应是否更一致。再检验模型预测的差值是否比“没有变化”或只用末端距离、片段长度和原配对缺失情况的预测更准。",
+        "refs": [],
+        "related": [
+          "l-types",
+          "basecheck",
+          "bridge",
+          "f-impact"
+        ],
+        "insight": [
+          "什么结果会改变判断",
+          "如果独立比较中同类与混合的差距消失，或预测不能稳定超过简单对照，这批窗口就不足以支持可迁移的结构解释。即便结果稳定，也还需要独立测量才能讨论结合、翻译等功能后果。"
+        ],
+        "brief": "能否预测哪类改变会让新 RNA 上同一位点的 2A3 读数变化更大？"
+      },
+      {
+        "id": "f-pause",
+        "kind": "front",
+        "tone": "plum",
+        "k": "Chauvier 等 · 12 月",
+        "title": "折叠过程也能影响识别",
+        "body": "在一个核糖开关中，转录暂停有助于稳定配体结合，影响后续转录能否继续。",
+        "lead": "同一条长链可以按不同时间顺序折叠。这个实验提示需要区分“保留多少序列”和“分子怎样逐步形成”。",
+        "refs": [
+          "pause"
+        ],
+        "related": [
+          "l-match",
+          "f-impact"
+        ],
+        "brief": "转录暂停帮助核糖开关稳定结合配体。"
+      },
+      {
+        "id": "f-knot",
+        "kind": "front",
+        "tone": "gold",
+        "k": "Townley 等 · Science · 8 月",
+        "title": "目标配对形成了吗？",
+        "body": "在 57 个假结目标的盲测中，研究者用化学读数、补偿性变异和部分三维结构核查候选。",
+        "lead": "一种 RNA 假结含有沿序列交错的碱基配对。独立核查配对能否恢复，为解释设计是否成功提供了额外证据。",
+        "refs": [
+          "pseu"
+        ],
+        "related": [
+          "l-rescue",
+          "f-agent"
+        ],
+        "brief": "盲测 57 个假结，独立检查部分三维结构。"
+      },
+      {
+        "id": "f-rfd",
+        "kind": "front",
+        "tone": "gold",
+        "k": "RFDpoly · Nature Methods · 12 月",
+        "title": "用实验检查新折叠",
+        "body": "用 RibonanzaNet 等模型筛选候选，再用化学探测和电镜核查部分设计的结构。",
+        "lead": "预测工具能帮忙选择值得检查的候选。要评估筛选模型在新 RNA 上的误差，还需独立的样本。",
+        "refs": [
+          "rfd"
+        ],
+        "related": [
+          "l-test",
+          "f-screen"
+        ],
+        "brief": "先用模型筛选，再用化学探测和电镜核查。"
+      },
+      {
+        "id": "f-screen",
+        "kind": "takeaway",
+        "tone": "gold",
+        "k": "Lennart 的问题 · 独立验证",
+        "title": "哪些结论能推广？",
+        "body": "筛选过的候选能用来核查具体结构。要评估模型在新 RNA 上的预测，还需要独立样本。",
+        "lead": "这是方法上的提醒。应把筛选过的设计候选与一般 RNA 的预测评估分开，核查测试数据与训练、筛选过程是否存在重合。",
+        "refs": [],
+        "related": [
+          "l-test",
+          "l-match"
+        ],
+        "brief": "检验模型在新 RNA 上的表现，需要独立样本。"
+      }
+    ],
+    "views": [
+      {
+        "id": "main",
+        "label": "研究全图",
+        "note": "金色节点标出 Lennart 的切入点。沿顶部箭头从初步发现读到验证方案。",
+        "group": "path",
+        "nav": "研究全图",
+        "shortNav": "研究全图",
+        "tag": "核心问题",
+        "summary": "给定 RNA 的序列和细胞环境，能否预测它的功能，以及改变序列或环境的后果？",
+        "brief": "改变序列或环境，RNA 的作用会怎样变？"
+      },
+      {
+        "id": "lennart",
+        "label": "Lennart 的研究",
+        "order": [
+          "root",
+          "l-start",
+          "l-pair",
+          "l-interpret",
+          "l-end",
+          "l-near",
+          "l-signal",
+          "l-map",
+          "l-match",
+          "l-pad",
+          "l-alt",
+          "l-types",
+          "l-rescue",
+          "l-test"
+        ],
+        "rows": [
+          [
+            "l-pair",
+            "l-interpret"
+          ],
+          [
+            "l-end",
+            "l-near"
+          ],
+          [
+            "l-signal",
+            "l-map"
+          ],
+          [
+            "l-match",
+            "l-pad"
+          ],
+          [
+            "l-types",
+            "l-rescue"
+          ]
+        ],
+        "note": "01–05 是 Lennart 的阶段性汇报。相邻文献提供独立参照。",
+        "group": "path",
+        "nav": "Lennart 的初步发现",
+        "shortNav": "Lennart 的发现",
+        "tag": "初步观察 · 未独立复算",
+        "summary": "同一个 A 在不同 RNA 片段中，对化学探针的反应强弱可能不同。Lennart 正在追问，周围哪些序列影响了这个读数？",
+        "brief": "Lennart 比较同一位点的探针读数，结果仍待复核。"
+      },
+      {
+        "id": "probe",
+        "label": "反应性预测",
+        "note": "这页是验证方案。Lennart 已报告的结果见「初步发现」。",
+        "group": "path",
+        "nav": "验证方案 · 反应性预测",
+        "shortNav": "反应性预测方案",
+        "tag": "下一步验证 · 化学读数",
+        "summary": "Lennart 的初步观察能推广到新 RNA 吗？比较两个片段时，模型能否预测同一位点的化学读数相差多少？",
+        "brief": "下一步要检验，模型能否预测同一位点的化学读数差。"
+      },
+      {
+        "id": "recent",
+        "label": "2026 进展",
+        "note": "每列对照同一方向的独立研究，最后一行是 Lennart 的问题。",
+        "group": "context",
+        "nav": "2026 前沿文献",
+        "shortNav": "2026 前沿文献",
+        "tag": "文献梳理 · 12 项研究，4 个问题",
+        "summary": "其他团队如何研究 RNA 的配对、结构、功能与设计？每列从三项研究引出一个 Lennart 可以继续追问的问题。",
+        "brief": "每列从三项独立研究引出一个 Lennart 可以追问的问题。"
+      },
+      {
+        "id": "iron",
+        "label": "铁蛋白案例",
+        "note": "前两列和第三列来自不同研究，最下方的模型问题待检验。",
+        "group": "context",
+        "nav": "独立案例 · 铁蛋白",
+        "shortNav": "独立案例 · 铁蛋白",
+        "tag": "独立案例 · 蛋白质产量",
+        "summary": "这两项研究说明 RNA 如何随铁供应的变化调节铁蛋白合成。它们没有检验 Lennart 对化学读数的预测。",
+        "brief": "铁蛋白产量是功能实例。这里未检验 Lennart 的预测。"
+      }
+    ],
+    "edges": [
+      {
+        "id": "root-what",
+        "view": "main",
+        "from_id": "root",
+        "to_id": "what",
+        "relation": "预测功能"
+      },
+      {
+        "id": "root-why",
+        "view": "main",
+        "from_id": "root",
+        "to_id": "why",
+        "relation": "解释机制"
+      },
+      {
+        "id": "root-change",
+        "view": "main",
+        "from_id": "root",
+        "to_id": "change",
+        "relation": "检验规律"
+      },
+      {
+        "id": "change-perturb",
+        "view": "main",
+        "from_id": "change",
+        "to_id": "perturb",
+        "relation": "正向预测"
+      },
+      {
+        "id": "change-inverse",
+        "view": "main",
+        "from_id": "change",
+        "to_id": "inverse",
+        "relation": "反推序列"
+      },
+      {
+        "id": "perturb-variant",
+        "view": "main",
+        "from_id": "perturb",
+        "to_id": "variant",
+        "relation": "改序列"
+      },
+      {
+        "id": "perturb-window",
+        "view": "main",
+        "from_id": "perturb",
+        "to_id": "window",
+        "relation": "换片段"
+      },
+      {
+        "id": "perturb-context",
+        "view": "main",
+        "from_id": "perturb",
+        "to_id": "context",
+        "relation": "换环境"
+      },
+      {
+        "id": "inverse-knot",
+        "view": "main",
+        "from_id": "inverse",
+        "to_id": "knot",
+        "relation": "验证结构"
+      },
+      {
+        "id": "inverse-ribozyme",
+        "view": "main",
+        "from_id": "inverse",
+        "to_id": "ribozyme",
+        "relation": "测量活性"
+      },
+      {
+        "id": "root-ferritin",
+        "view": "iron",
+        "from_id": "root",
+        "to_id": "ferritin",
+        "relation": "以此为例"
+      },
+      {
+        "id": "ferritin-low",
+        "view": "iron",
+        "from_id": "ferritin",
+        "to_id": "low",
+        "relation": "缺铁"
+      },
+      {
+        "id": "ferritin-high",
+        "view": "iron",
+        "from_id": "ferritin",
+        "to_id": "high",
+        "relation": "补铁"
+      },
+      {
+        "id": "ferritin-mut",
+        "view": "iron",
+        "from_id": "ferritin",
+        "to_id": "mut",
+        "relation": "改序列"
+      },
+      {
+        "id": "low-less",
+        "view": "iron",
+        "from_id": "low",
+        "to_id": "less",
+        "relation": "阻碍起始"
+      },
+      {
+        "id": "high-more",
+        "view": "iron",
+        "from_id": "high",
+        "to_id": "more",
+        "relation": "解除抑制"
+      },
+      {
+        "id": "mut-uncoupled",
+        "view": "iron",
+        "from_id": "mut",
+        "to_id": "uncoupled",
+        "relation": "调控受损"
+      },
+      {
+        "id": "less-challenge",
+        "view": "iron",
+        "from_id": "less",
+        "to_id": "challenge",
+        "relation": "预测低铁"
+      },
+      {
+        "id": "more-challenge",
+        "view": "iron",
+        "from_id": "more",
+        "to_id": "challenge",
+        "relation": "预测补铁"
+      },
+      {
+        "id": "uncoupled-challenge",
+        "view": "iron",
+        "from_id": "uncoupled",
+        "to_id": "challenge",
+        "relation": "预测变异"
+      },
+      {
+        "id": "root-focus",
+        "view": "probe",
+        "from_id": "root",
+        "to_id": "focus",
+        "relation": "从此切入"
+      },
+      {
+        "id": "focus-repeat",
+        "view": "probe",
+        "from_id": "focus",
+        "to_id": "repeat",
+        "relation": "看实测"
+      },
+      {
+        "id": "focus-score",
+        "view": "probe",
+        "from_id": "focus",
+        "to_id": "score",
+        "relation": "看预测"
+      },
+      {
+        "id": "focus-cause",
+        "view": "probe",
+        "from_id": "focus",
+        "to_id": "cause",
+        "relation": "看机制"
+      },
+      {
+        "id": "repeat-noise",
+        "view": "probe",
+        "from_id": "repeat",
+        "to_id": "noise",
+        "relation": "避免偏差"
+      },
+      {
+        "id": "score-basecheck",
+        "view": "probe",
+        "from_id": "score",
+        "to_id": "basecheck",
+        "relation": "比较基线"
+      },
+      {
+        "id": "cause-shapeNote",
+        "view": "probe",
+        "from_id": "cause",
+        "to_id": "shapeNote",
+        "relation": "区分假说"
+      },
+      {
+        "id": "noise-bridge",
+        "view": "probe",
+        "from_id": "noise",
+        "to_id": "bridge",
+        "relation": "读数可信"
+      },
+      {
+        "id": "basecheck-bridge",
+        "view": "probe",
+        "from_id": "basecheck",
+        "to_id": "bridge",
+        "relation": "能预测变化"
+      },
+      {
+        "id": "shapeNote-bridge",
+        "view": "probe",
+        "from_id": "shapeNote",
+        "to_id": "bridge",
+        "relation": "机制可验"
+      },
+      {
+        "id": "root-f-struct",
+        "view": "recent",
+        "from_id": "root",
+        "to_id": "f-struct",
+        "relation": "学配对"
+      },
+      {
+        "id": "root-f-junction",
+        "view": "recent",
+        "from_id": "root",
+        "to_id": "f-junction",
+        "relation": "推结构"
+      },
+      {
+        "id": "root-f-gill",
+        "view": "recent",
+        "from_id": "root",
+        "to_id": "f-gill",
+        "relation": "看功能"
+      },
+      {
+        "id": "f-struct-f-loop",
+        "view": "recent",
+        "from_id": "f-struct",
+        "to_id": "f-loop",
+        "relation": "看过程"
+      },
+      {
+        "id": "f-loop-f-viz",
+        "view": "recent",
+        "from_id": "f-loop",
+        "to_id": "f-viz",
+        "relation": "换读法"
+      },
+      {
+        "id": "f-viz-f-read",
+        "view": "recent",
+        "from_id": "f-viz",
+        "to_id": "f-read",
+        "relation": "引出"
+      },
+      {
+        "id": "f-junction-f-merge",
+        "view": "recent",
+        "from_id": "f-junction",
+        "to_id": "f-merge",
+        "relation": "看分布"
+      },
+      {
+        "id": "f-merge-f-nucleo",
+        "view": "recent",
+        "from_id": "f-merge",
+        "to_id": "f-nucleo",
+        "relation": "看三维"
+      },
+      {
+        "id": "f-nucleo-f-state",
+        "view": "recent",
+        "from_id": "f-nucleo",
+        "to_id": "f-state",
+        "relation": "引出"
+      },
+      {
+        "id": "f-gill-f-thurm",
+        "view": "recent",
+        "from_id": "f-gill",
+        "to_id": "f-thurm",
+        "relation": "看结合"
+      },
+      {
+        "id": "f-thurm-f-pause",
+        "view": "recent",
+        "from_id": "f-thurm",
+        "to_id": "f-pause",
+        "relation": "看时序"
+      },
+      {
+        "id": "f-agent-f-rfd",
+        "view": "recent",
+        "from_id": "f-agent",
+        "to_id": "f-rfd",
+        "relation": "验折叠"
+      },
+      {
+        "id": "root-l-start",
+        "view": "lennart",
+        "from_id": "root",
+        "to_id": "l-start",
+        "relation": "聚焦"
+      },
+      {
+        "id": "l-start-l-pair",
+        "view": "lennart",
+        "from_id": "l-start",
+        "to_id": "l-pair",
+        "relation": "从模型入手"
+      },
+      {
+        "id": "l-pair-l-interpret",
+        "view": "lennart",
+        "from_id": "l-pair",
+        "to_id": "l-interpret",
+        "relation": "对照方法"
+      },
+      {
+        "id": "l-pair-l-end",
+        "view": "lennart",
+        "from_id": "l-pair",
+        "to_id": "l-end",
+        "relation": "固定配对"
+      },
+      {
+        "id": "l-end-l-near",
+        "view": "lennart",
+        "from_id": "l-end",
+        "to_id": "l-near",
+        "relation": "局部解释"
+      },
+      {
+        "id": "l-end-l-signal",
+        "view": "lennart",
+        "from_id": "l-end",
+        "to_id": "l-signal",
+        "relation": "保留局部"
+      },
+      {
+        "id": "l-signal-l-map",
+        "view": "lennart",
+        "from_id": "l-signal",
+        "to_id": "l-map",
+        "relation": "独立验证"
+      },
+      {
+        "id": "l-signal-l-match",
+        "view": "lennart",
+        "from_id": "l-signal",
+        "to_id": "l-match",
+        "relation": "回到实测"
+      },
+      {
+        "id": "l-match-l-pad",
+        "view": "lennart",
+        "from_id": "l-match",
+        "to_id": "l-pad",
+        "relation": "排除偏差"
+      },
+      {
+        "id": "l-match-l-alt",
+        "view": "lennart",
+        "from_id": "l-match",
+        "to_id": "l-alt",
+        "relation": "一种解释"
+      },
+      {
+        "id": "l-match-l-types",
+        "view": "lennart",
+        "from_id": "l-match",
+        "to_id": "l-types",
+        "relation": "区分改变"
+      },
+      {
+        "id": "l-types-l-rescue",
+        "view": "lennart",
+        "from_id": "l-types",
+        "to_id": "l-rescue",
+        "relation": "检验配对"
+      },
+      {
+        "id": "l-types-l-test",
+        "view": "lennart",
+        "from_id": "l-types",
+        "to_id": "l-test",
+        "relation": "检验迁移"
+      },
+      {
+        "id": "f-pause-f-impact",
+        "view": "recent",
+        "from_id": "f-pause",
+        "to_id": "f-impact",
+        "relation": "引出"
+      },
+      {
+        "id": "root-f-knot",
+        "view": "recent",
+        "from_id": "root",
+        "to_id": "f-knot",
+        "relation": "验设计"
+      },
+      {
+        "id": "f-knot-f-agent",
+        "view": "recent",
+        "from_id": "f-knot",
+        "to_id": "f-agent",
+        "relation": "验活性"
+      },
+      {
+        "id": "f-rfd-f-screen",
+        "view": "recent",
+        "from_id": "f-rfd",
+        "to_id": "f-screen",
+        "relation": "引出"
+      }
+    ],
+    "papers": {
+      "splice": {
+        "label": "SpliceAI · 剪接位点",
+        "source": "Jaganathan 等 · Cell 2019",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30661751/",
+        "how": "从前体 mRNA 对应的序列预测剪接供体和受体位点，再比较变异前后的预测，用 RNA 测序核对。",
+        "result": "模型找到了可能启用隐蔽剪接位点的非编码变异。论文一个验证子集中，28 人里有 21 人的预测得到 RNA 测序支持。",
+        "limit": "这个分母来自特定验证子集。位点是否被使用与不同细胞中各转录本的比例是两个问题。",
+        "date": "2019",
+        "preprint": false,
+        "title": "Predicting Splicing from Primary Sequence with Deep Learning"
+      },
+      "loc": {
+        "label": "RNA-GPS · 亚细胞定位",
+        "source": "Wu 等 · RNA 2020",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32220894/",
+        "how": "用转录本的序列特征预测 RNA 在八种亚细胞位置的富集情况，逐段移除输入来分析模型依赖的信号。",
+        "result": "模型利用了分散在编码区和集中在 3′ 非翻译区的信号，部分信号与剪接有关。",
+        "limit": "模型依赖某段序列，仍需独立实验证明该片段能驱动 RNA 移动。",
+        "date": "2020",
+        "preprint": false,
+        "title": "RNA-GPS predicts high-resolution RNA subcellular localization and highlights the role of splicing"
+      },
+      "saluki": {
+        "label": "Saluki · mRNA 半衰期",
+        "source": "Agarwal 与 Kelley · Genome Biology 2022",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36419176/",
+        "how": "整合人和小鼠的降解数据，让模型读取序列、编码阅读框和剪接位点。",
+        "result": "作者报告半衰期预测与观测的相关系数为 0.77。相同序列特征出现在转录本的不同位置时，模型给出的贡献不同。",
+        "limit": "跨转录本的相关系数不能说明同一条 RNA 换到另一种细胞后，半衰期的改变也能被预测。",
+        "date": "2022",
+        "preprint": false,
+        "title": "The genetic and biochemical determinants of mRNA degradation rates in mammals"
+      },
+      "opt": {
+        "label": "Optimus 5-Prime · 核糖体负载",
+        "source": "Sample 等 · Nature Biotechnology 2019",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31267113/",
+        "how": "比较约 28 万种随机 5′ 非翻译区，训练网络从序列预测每条 mRNA 上的平均核糖体数。",
+        "result": "研究者据此反向设计了在报告系统中达到指定平均核糖体负载的序列。",
+        "limit": "负载还受核糖体移动速度影响。估算一段时间内合成的蛋白总量，还要知道 RNA 能存留多久。",
+        "date": "2019",
+        "preprint": false,
+        "title": "Human 5′ UTR design and variant effect prediction from a massively parallel translation assay"
+      },
+      "persist": {
+        "label": "PERSIST-seq · 累计蛋白产量",
+        "source": "Leppek 等 · Nature Communications 2022",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35318324/",
+        "how": "在同一组 mRNA 上比较细胞内稳定性、核糖体负载、溶液中稳定性和蛋白质产量。",
+        "result": "在这组序列中，细胞内稳定性对蛋白质产量的解释力超过高核糖体负载。",
+        "limit": "这一排序受所测序列和时间范围限制。溶液中的水解稳定性也不能直接替代细胞内半衰期。",
+        "date": "2022",
+        "preprint": false,
+        "title": "Combinatorial optimization of mRNA structure, stability, and translation for RNA-based therapeutics"
+      },
+      "mir": {
+        "label": "miRNA · 从结合强度到表达抑制",
+        "source": "McGeary 等 · Science 2019",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31806698/",
+        "how": "测量携带微小 RNA 的 Argonaute 蛋白复合物与不同靶序列的相对亲和力，用生化模型和卷积网络预测抑制强度。",
+        "result": "靶位点两侧的序列也能显著影响结合。加入实测亲和力信息后，模型更准确地预测了细胞中的表达抑制。",
+        "limit": "结合只是调控的一环。不同细胞中可用的调控分子和靶 RNA 丰度都会改变结果。",
+        "date": "2019",
+        "preprint": false,
+        "title": "The biochemical basis of microRNA targeting efficacy"
+      },
+      "rnet": {
+        "label": "RibonanzaNet · 逐位点反应性",
+        "source": "He 等 · bioRxiv 2024 · 预印本",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10925082/",
+        "how": "Ribonanza 收集约两百万条 RNA 的化学探测数据。模型从序列预测每个位置对 DMS 和 2A3 的反应性。",
+        "result": "用额外标签微调后，模型还能预测二级结构和水解降解等性质。逐位点的实验读数可以为其他任务提供训练信号。",
+        "limit": "反应性是试剂和测量条件下的读数。预测准确不意味着找到了唯一配对伙伴，也不能直接推出细胞内功能。",
+        "date": "2024-06-11",
+        "preprint": true,
+        "title": "Ribonanza: deep learning of RNA structure through dual crowdsourcing",
+        "tie": "较长 RNA 被分成有重叠的片段。同一个位置因此可能出现在不同片段里，给了 Lennart 比较序列背景的机会。"
+      },
+      "shape": {
+        "label": "SHAPE · 局部构象与化学读数",
+        "source": "McGinnis 等 · JACS 2012",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22475022/",
+        "how": "将核糖体中核苷酸的 SHAPE 化学反应性与晶体结构对照，专门分析位置清楚但反应很强的位点。",
+        "result": "某些局部几何构型本身就有利于反应，这有助于解释为什么看似有序的位点也可能反应很强。",
+        "limit": "SHAPE 受局部运动和几何环境影响。一个标量不足以指明配对对象，不同探针的化学含义也有差异。",
+        "date": "2012",
+        "preprint": false,
+        "title": "The mechanisms of RNA SHAPE chemistry"
+      },
+      "ri": {
+        "label": "RiNALMo · 跨家族的配对预测",
+        "source": "Nature Communications 2025",
+        "url": "https://www.nature.com/articles/s41467-025-60872-5",
+        "how": "先从大量非编码 RNA 序列学习表示，再用配对标签微调。测试时保留微调阶段未见的 RNA 家族。",
+        "result": "在论文的跨家族评估中，模型展示了从序列表示迁移到碱基配对预测的能力。",
+        "limit": "微调时没有见过一个家族，不保证预训练完全没有相关序列，也不保证对新三维折叠同样有效。",
+        "date": "2025",
+        "preprint": false,
+        "title": "RiNALMo: general-purpose RNA language models can generalize well on structure prediction tasks"
+      },
+      "rho": {
+        "label": "RhoFold+ · 三维折叠",
+        "source": "Nature Methods · 2024 在线发表",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39572716/",
+        "how": "结合 RNA 语言模型和多序列比对等信息，为单链 RNA 预测三维坐标，并与已解析结构对照。",
+        "result": "对 RNA-Puzzles 和 CASP15 等题目的回顾性评估显示，序列模型能提供有用的空间结构信息。",
+        "limit": "与某一参考结构接近，只能回答部分问题。不同构象各占多少、哪一种与蛋白结合，还要另行检验。",
+        "date": "2024",
+        "preprint": false,
+        "title": "Accurate RNA 3D structure prediction using a language model-based deep learning approach"
+      },
+      "limit": {
+        "label": "独立评测 · 新折叠上的误差",
+        "source": "Ludaic 与 Elofsson · Nucleic Acids Research · 2026.08（卷期）",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42635124/",
+        "how": "用独立去冗余的 RNA 单体与复合物数据，比较十种深度学习方法。",
+        "result": "单体预测精度仍明显依赖目标与训练结构的相似性。重复出现的折叠通常比结构差异大的目标更容易预测。",
+        "limit": "结论针对该评测的结构和模型版本。评价新模型时，应分别报告近邻与远离训练分布的表现。",
+        "date": "2026-08-24",
+        "preprint": false,
+        "title": "Limits of deep-learning-based RNA prediction methods"
+      },
+      "dreem": {
+        "label": "DREEM · 从群体均值到构象分布",
+        "source": "Tomezsko 等 · Nature 2020",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32555469/",
+        "how": "分析单分子读段上共同出现的化学探测信号，从混合观测中推断具有不同反应性模式的分子群。",
+        "result": "一些位置的群体平均图谱掩盖了不同的折叠状态。研究还把局部构象差异与剪接位点的使用联系起来。",
+        "limit": "组分及占比来自统计推断。静态占比不能告诉我们单个分子多快从一种构象切换到另一种。",
+        "date": "2020",
+        "preprint": false,
+        "title": "Determination of RNA structural diversity and its role in HIV-1 RNA splicing"
+      },
+      "m6": {
+        "label": "m⁶A 开关 · 修饰影响蛋白识别",
+        "source": "Liu 等 · Nature 2015",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4355918/",
+        "how": "比较长非编码 RNA MALAT1 的同一段发卡，在第 2577 位腺苷有无甲基修饰时的局部结构和蛋白结合。",
+        "result": "修饰让富含 U 的识别区域更易接近。体外测得 HNRNPC1 对带修饰发卡的结合亲和力约为未修饰时的 8 倍。",
+        "limit": "论文中的下游剪接证据来自其他转录本。不能把它们接成 MALAT1 这个位点已经验证的完整因果链。",
+        "date": "2015",
+        "preprint": false,
+        "title": "N⁶-methyladenosine-dependent RNA structural switches regulate RNA-protein interactions"
+      },
+      "deep": {
+        "label": "DeepCLIP · 变异与结合",
+        "source": "Grønning 等 · Nucleic Acids Research 2020",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32558887/",
+        "how": "学习 RNA 结合蛋白的序列偏好，在原序列和变异序列上分别打分，将差值与实验测得的结合变化比较。",
+        "result": "对研究中选取的部分单碱基变异，模型预测出了结合能力的变化，部分结果还与剪接变化相符。",
+        "limit": "序列分类分数与绝对亲和力有区别。每种蛋白、变异及下游效应都要分别验证。",
+        "date": "2020",
+        "preprint": false,
+        "title": "DeepCLIP: predicting the effect of mutations on protein-RNA binding with deep learning"
+      },
+      "rous": {
+        "label": "细胞内外 · 折叠受环境影响",
+        "source": "Rouskin 等 · Nature 2014",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24336214/",
+        "how": "比较活细胞内与体外重新折叠的 mRNA 结构信号，并考察酵母细胞中能量供应的影响。",
+        "result": "快速生长的细胞内检测到的稳定 mRNA 结构较少。酵母耗竭 ATP 后，结构增多。",
+        "limit": "这是群体尺度的结构测量，不能从中确定某个位点由哪种蛋白调节，或蛋白产量怎样变化。",
+        "date": "2014",
+        "preprint": false,
+        "title": "Genome-wide probing of RNA structure reveals active unfolding of mRNA structures in vivo"
+      },
+      "cell": {
+        "label": "跨细胞预测 · 设计排名会变吗？",
+        "source": "Castillo-Hair 等 · Nature Communications 2024",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38902240/",
+        "how": "比较多个 5′ 非翻译区搭配不同编码序列、处于不同细胞类型时的实际功能表现。",
+        "result": "不同背景下的表现总体相关，但排名第一的序列取决于具体的编码区与细胞类型组合。",
+        "limit": "总体相关和选对最优候选是两种检验。论文采用的特定功能终点不能外推到所有 RNA。",
+        "date": "2024",
+        "preprint": false,
+        "title": "Optimizing 5′UTRs for mRNA-delivered gene editing using deep learning"
+      },
+      "pseu": {
+        "label": "RNet · 以假结折叠为目标",
+        "source": "Townley 等 · Science · 2026.08（卷期）",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42658941/",
+        "how": "在包含 57 个 RNA 假结目标的盲测中，用从化学图谱学习的模型指导候选生成，并用化学探测、补偿性变异和部分冷冻电镜结构核对。",
+        "result": "在多数盲测挑战上，生成方法能与有经验的人类设计者相媲美。部分候选还形成了有序的三维结构。",
+        "limit": "本研究检验了折叠目标。达到结构要求后，催化、结合和细胞内调控仍各有独立的验收标准。",
+        "date": "2026-08-27",
+        "preprint": false,
+        "title": "De novo design of RNA pseudoknots with deep learning",
+        "tie": "补偿变化提供了一种独立检验。论文验证的是目标茎能否形成，未证明任何远处位点都会随它恢复。"
+      },
+      "rfam": {
+        "label": "RfamGen · 以催化活性为目标",
+        "source": "Sumi 等 · Nature Methods 2024",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38238559/",
+        "how": "生成模型同时参考一个 RNA 家族的序列比对和共有二级结构。研究者进一步测量了新核酶的催化活性。",
+        "result": "部分生成序列具有催化功能，在所测体系中，一些序列的活性高于天然序列。",
+        "limit": "证据限于所研究的家族和功能，尚不足以从任意功能描述生成可在细胞里按预期工作的 RNA。",
+        "date": "2024",
+        "preprint": false,
+        "title": "Deep generative design of RNA family sequences"
+      },
+      "ire": {
+        "label": "铁供应如何影响轻链铁蛋白的合成？",
+        "source": "Mikulits 等 · BBRC 1997",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/9196065/",
+        "how": "研究者考察人铁蛋白轻链 mRNA 的铁响应元件（IRE），测量其与铁调控蛋白（IRP）的结合及不同铁条件下的翻译。",
+        "result": "缺铁时翻译受抑。补充铁后，更多相关转录本进入多核糖体组分，支持翻译重新活跃。",
+        "limit": "元件与蛋白的结合、核糖体负载和最终蛋白总量是不同读数。这里讨论的是轻链铁蛋白的调控。",
+        "date": "1997",
+        "preprint": false,
+        "title": "Structure and function of the iron-responsive element from human ferritin L chain mRNA"
+      },
+      "girelli": {
+        "label": "天然变异如何干扰铁响应？",
+        "source": "Girelli 等 · Nature Genetics 1995",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/7493028/",
+        "how": "在一个家系中发现轻链铁蛋白 mRNA 的 IRE 环区有单碱基变异，研究者检测了蛋白结合和来源于携带者的培养细胞。",
+        "result": "体外检测不到原有的 IRP 结合。培养细胞中轻链铁蛋白合成持续偏高，受铁调控的能力减弱。",
+        "limit": "这是一个特定变异的分子和细胞证据。它不能单独确定变化有多少来自折叠、有多少来自对碱基本身的识别。",
+        "date": "1995",
+        "preprint": false,
+        "title": "Mutation in the iron responsive element of the L ferritin mRNA in a family with dominant hyperferritinaemia and cataract"
+      },
+      "sz": {
+        "label": "RibonanzaNet · 侧翼序列与计算填充",
+        "source": "Szikszai 等 · RNA · 2026.03.16",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12990807/",
+        "how": "在独立的体外探测数据上考察模型泛化，并区分真实序列的延长、侧翼序列的变化和批处理时添加的计算填充。",
+        "result": "短 RNA 的误差波动较大。某些侧翼改变会影响预测，仅改变计算填充长度也能引起性能波动。",
+        "limit": "输入处理造成的预测变化不属于 RNA 的生物效应。这项研究没有直接回答同一位点跨真实片段的变化能否重复。",
+        "date": "2026-03-16",
+        "preprint": false,
+        "title": "Deep learning for RNA secondary structure determination: gauging generalizability and broadening the scope of traditional methods",
+        "tie": "真实的片段改变同时改变了序列和目标位置。计算填充则只改变模型处理输入的方式。两类变化需要分别比较。"
+      },
+      "g6": {
+        "label": "G6 · 学会配对规则需要多大的模型？",
+        "source": "Pratap 等 · Communications Biology · 2026.03.26",
+        "title": "What does it take to learn the rules of RNA base pairing? A lot less than you may think",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41888287/",
+        "date": "2026-03-26",
+        "preprint": false,
+        "how": "作者用一个只有 21 个参数的概率模型学习 RNA 序列，训练时不提供比对和结构标签。",
+        "result": "使用少至 50 条结构化 RNA 序列，模型已能学出常见配对规则。在打乱过的序列上，模型倾向于避免配对。",
+        "limit": "学到哪些碱基倾向配对，与知道一条新 RNA 上的哪个位置和哪个位置配对，难度不同。",
+        "tie": "Lennart 从中间层读出配对信息后，还可以追问完整网络比简单配对模型多解释了什么。"
+      },
+      "struct": {
+        "label": "structRFM · 把碱基配对带入预训练",
+        "source": "Zhu 等 · Nature · 2026.11.04",
+        "title": "An open structure-guided RNA foundation model for generalizable prediction",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42983082/",
+        "date": "2026-11-04",
+        "preprint": false,
+        "how": "研究者整合多种结构预测结果，构建 2,100 万对序列与结构数据。训练语言模型时，配对关系参与掩码预测。",
+        "result": "模型同时提供整条链、单个碱基和碱基对的表示。作者在二级结构、新家族和部分功能任务上观察到改进。",
+        "limit": "训练标签包含计算预测的结构。整体表现改善不能单独说明模型在某个位置上利用了哪一条结构关系。",
+        "tie": "可以把主动加入配对信息的模型，与从化学读数训练出来的 RibonanzaNet 对照，比较两者学到的信息。"
+      },
+      "rloop": {
+        "label": "RiboLoop · 在计算的哪一步能读出结构？",
+        "source": "Zhang 等 · arXiv · 2026.12.08 · 预印本",
+        "title": "RiboLoop: A parameter-efficient and interpretable RNA foundation Model",
+        "url": "https://arxiv.org/abs/2612.12434",
+        "date": "2026-12-08",
+        "preprint": true,
+        "how": "让多轮计算共用一组网络参数，逐轮提取表示，用相同类型的小型预测器读出不同任务的信息。",
+        "result": "作者报告，一些功能预测在前几轮已接近最终表现，二级结构预测则随计算轮次逐渐改善。",
+        "limit": "模型、训练任务和读出方式都与 RibonanzaNet 不同。出现一种可读信息，并不能确定主网络是否用它作出预测。",
+        "tie": "这与 Lennart 的逐层分析直接对应。他还做了干预，追问削弱配对信息是否真的增加反应性预测误差。"
+      },
+      "viz": {
+        "label": "Vizsla · 更新读出方式，能否改变泛化？",
+        "source": "Zhou · arXiv · 2026.12.16 · 预印本",
+        "title": "Frozen RNA Foundation Models Already Generalize: On-Policy Iterative Refinement with Vizsla",
+        "url": "https://arxiv.org/abs/2612.25654",
+        "date": "2026-12-16",
+        "preprint": true,
+        "how": "冻结 RNA 基础模型，结合中间层表示和热力学配对概率，多轮修改配对图。比较不同的解码器训练方式。",
+        "result": "在 CHANRG 留出家族的 18,718 条 RNA 上，作者报告从 1 轮增至 8 轮时，纯监督训练的 F1 下降，增加针对自身预测错误的蒸馏后，三种配置的 F1 都上升。",
+        "limit": "改进同时涉及热力学信息、解码和训练方法。任务是预测碱基对，未检验同一位点跨片段的化学读数变化。",
+        "tie": "若线性探针只能恢复一小部分预测能力，还需要区分信息本身有限与读出方式过于简单。"
+      },
+      "mark": {
+        "label": "SHAPE 的近邻效应 · 相邻读数是否独立？",
+        "source": "Yang 等 · bioRxiv · 2026.09.12 · 预印本",
+        "title": "Markov models of SHAPE data improve secondary structure prediction",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42818779/",
+        "date": "2026-09-12",
+        "preprint": true,
+        "how": "把 SHAPE 读数分档，在茎和环内分别估计相邻位点之间的统计依赖，再将它加入结构预测。",
+        "result": "研究者在茎和环中都观察到短程依赖。部分稳定发卡有特征性的连续读数，利用这些模式后预测得到改善。",
+        "limit": "论文从一段连续实测读数推断结构。它没有证明改变远处序列会引起目标位点读数改变。",
+        "tie": "评估远处序列贡献时，可以先问碱基、配对状态和局部邻域已经能解释多少差异。"
+      },
+      "dms3d": {
+        "label": "已经配对的碱基为什么仍有高读数？",
+        "source": "Deenalattha 等 · Nucleic Acids Research · 2026.07.17",
+        "title": "Characterizing RNA 3D structural features from DMS reactivity",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42464736/",
+        "date": "2026-07-17",
+        "preprint": false,
+        "how": "在 7,500 个包含已知三维结构双向连接区的 RNA 构建体上，对照 DMS 反应性、配对、堆叠及溶剂可接近性。",
+        "result": "两类碱基的反应性分布有约 10% 的重叠。反应性高的标准配对常出现在连接区附近，并伴随较弱的堆叠和更大的局部运动。",
+        "limit": "这里测的是 DMS。Lennart 使用的 2A3 属于 SHAPE 探针，化学机制不同。相似现象可启发假说，不能直接搬用数值。",
+        "tie": "这为茎末端 A 的差异提供了可比较的解释。即使碱基与配对相同，相邻结构也可能不同。"
+      },
+      "depend": {
+        "label": "核苷酸依赖图 · 从模型线索找到结构",
+        "source": "Tomaz da Silva 等 · Nature Genetics · 2025.10.10",
+        "title": "Nucleotide dependency analysis of genomic language models detects functional elements",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41073788/",
+        "date": "2025-10-10",
+        "preprint": false,
+        "how": "在基因组语言模型中替换一个位置的碱基，测量其他位置的碱基概率怎样变化，绘制位置之间的依赖图。",
+        "result": "一些强依赖落在真实的 RNA 接触上，包括假结和三级接触。作者还对部分新结构做了实验验证。",
+        "limit": "模型对替换的响应只是筛选线索。它衡量的是碱基概率变化，和某个 A 的 2A3 读数变化属于不同预测量。",
+        "tie": "这是与 Lennart 最接近的方法示例之一。先用模型标出可疑的远距离联系，再问真实分子是否表现出同样的依赖。"
+      },
+      "merge": {
+        "label": "MERGE-RNA · 一条平均曲线背后有几种构象？",
+        "source": "Sacco 等 · Nucleic Acids Research · 2026.09.22",
+        "title": "MERGE-RNA: a physics-based model to predict RNA secondary structure ensembles with chemical probing",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42770328/",
+        "date": "2026-09-22",
+        "preprint": false,
+        "how": "用热力学模型描述不同结构出现的概率，把探针和 RNA 的相互作用纳入模型，再利用多组 DMS 测量约束构象分布。",
+        "result": "在一个有核磁共振参照的核糖开关中，模型找回了已知构象及配体引起的比例变化。",
+        "limit": "构象是借助实验和物理假设推断的。只看到一个位置的 2A3 上升较少，不能据此断定它已经换了配对对象。",
+        "tie": "为解释“失去原伙伴后反应性为何上升不多”，可把重新配对和原有状态比例变化分别列为候选解释。"
+      },
+      "efold": {
+        "label": "eFold · 怎样检验模型能否迁移到新家族？",
+        "source": "de Lajarte 等 · Science Advances · 2026.02.25",
+        "title": "Diverse database and machine learning model to narrow the generalization gap in RNA structure prediction",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41739924/",
+        "date": "2026-02-25",
+        "preprint": false,
+        "how": "研究者用化学探测建立 1,098 条初级微小 RNA 和 1,456 个 mRNA 区域的二级结构模型，再与多来源结构数据一起训练。",
+        "result": "在两组较长、较多样的测试结构上，训练数据的结构多样性和复杂度对预测泛化很重要。",
+        "limit": "结构模型包含推断标签。跨家族配对预测的结果不能代替对新 RNA 的反应性差值评估。",
+        "tie": "同一条原始长 RNA 切出的片段彼此相似。对新序列的判断需要以原 RNA 为单位分组，必要时再按家族留出。"
+      },
+      "nucleo": {
+        "label": "Nucleo · 让化学读数约束三维结构",
+        "source": "Joshi 等 · bioRxiv · 2026.12.08 · 预印本",
+        "title": "Improved global accuracy in RNA structure prediction with Nucleo",
+        "url": "https://daslab.stanford.edu/assets/pdfs/Nucleo.pdf",
+        "date": "2026-12-08",
+        "preprint": true,
+        "how": "模型综合序列比对、结构模板、接触和化学反应性信息，并用大量模型生成的结构进行自蒸馏。",
+        "result": "作者在 60 个困难 RNA 结构的评测中报告了整体三维精度提升，并在假结和核酶设计候选排序上做了前瞻性检验。",
+        "limit": "这里的化学读数是可用的输入约束。一个总体准确的三维模型仍可能遗漏同一位点在不同环境中的响应。",
+        "tie": "RibonanzaNet 从序列预测读数，Nucleo 可以利用读数约束结构。两种任务相接时，要明确哪些输入是实测的，哪些来自模型。"
+      },
+      "helix": {
+        "label": "HELIX · 同一序列换到不同组织会怎样剪接？",
+        "source": "Zhou 等 · Nature Computational Science · 2026.05.19",
+        "title": "HELIX: a scalable model for predicting context-dependent regulation of RNA splicing and isoform usage",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42156927/",
+        "date": "2026-05-19",
+        "preprint": false,
+        "how": "让模型同时读入前体 RNA 的序列和 RNA 结合蛋白的表达量，预测组织与条件特异的剪接模式和转录本使用比例。",
+        "result": "在论文的差异剪接和转录本使用等评测上，加入细胞背景的模型改善了预测，并展示了向单细胞数据迁移的能力。",
+        "limit": "环境在这里用蛋白表达谱表示。实验室中改变 RNA 片段的两端，改变的是可用序列，两种条件需要分开检验。",
+        "tie": "要从片段背景走向细胞背景，先明确模型还要接收哪些细胞信息。"
+      },
+      "life": {
+        "label": "同一个基因的不同转录本，哪个留得更久？",
+        "source": "Jin 等 · BBRC · 2026.03.30",
+        "title": "Deep learning model for predicting mRNA half-life based on 3'UTR sequences",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41932116/",
+        "date": "2026-03-30",
+        "preprint": false,
+        "how": "用 3′ 非翻译区序列预测酵母 mRNA 的半衰期，在已知基因的新转录本上评估模型。",
+        "result": "作者在该留出集报告平均绝对误差 5.95 分钟。遮蔽不同位置的短序列，对预测的影响也不同。",
+        "limit": "测试覆盖已知基因的新转录本。计算中改变输入带来的预测变化，仍需独立实验确认。",
+        "tie": "这与重叠窗口的评测难点相似。需要区分同一来源内部的变化，以及换到完全不同来源后能否预测。"
+      },
+      "ribonn": {
+        "label": "RiboNN · 翻译效率依赖哪些序列位置？",
+        "source": "Zheng 等 · Nature Biotechnology · 2025.07.25",
+        "title": "Predicting the translation efficiency of messenger RNA in mammalian cells",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40715456/",
+        "date": "2025-07-25",
+        "preprint": false,
+        "how": "整合 3,819 组核糖体测序数据，覆盖人和小鼠 140 多种细胞类型。模型结合整条 mRNA 上的序列特征及其位置预测翻译效率。",
+        "result": "在该研究中，特征所处的位置对翻译效率预测很重要。编码区和非翻译区都提供了信息。",
+        "limit": "2025 年在线发表，2026 年编入卷期。翻译效率与一段时间内的蛋白总产量有区别。",
+        "tie": "局部信号的意义可能依赖其位置，这也是重叠片段比较中要单独控制距末端距离的原因之一。"
+      },
+      "utr": {
+        "label": "跨末端调控 · 一端的作用会受另一端影响吗？",
+        "source": "Ogran 等 · Nucleic Acids Research · 2026.11.23",
+        "title": "Discovery of translation regulatory features and cross-UTR interactions through precise mapping of mRNA ends and machine learning",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43109086/",
+        "date": "2026-11-23",
+        "preprint": false,
+        "how": "同时测量两端边界明确的 mRNA 异构体的翻译效率和半衰期，结合机器学习分析 5′ 与 3′ 非翻译区。",
+        "result": "作者找到并验证了两端调控元件之间的相互作用。部分 3′ 端富含 A、U 的序列与翻译增强有关。",
+        "limit": "在功能读数上出现相互作用，仍不能单独证明两端在空间上直接接触。",
+        "tie": "可以把问题从“有没有远处影响”推进到“哪些具体背景会使局部序列的效应增强或减弱”。"
+      },
+      "mirbind": {
+        "label": "miRBind2 · 位点结合能否预测整条转录本受抑制？",
+        "source": "Čechák 等 · Bioinformatics · 2026.08",
+        "title": "miRBind2 enables sequence-only prediction of miRNA binding and transcript repression",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42635196/",
+        "date": "2026-08-01",
+        "preprint": false,
+        "how": "模型显式表示微小 RNA 和靶序列之间的碱基组合。研究者用微小 RNA 扰动数据，将位点预测模型扩展到基因表达抑制。",
+        "result": "作者在四组独立靶位点数据上评估了结合预测。转到 50,549 对微小 RNA 与基因的评测后，表达抑制预测优于 TargetScan。",
+        "limit": "从位点到表达量用到了额外功能数据。位点分数本身不足以替代细胞中的表达变化。",
+        "tie": "若想从化学读数走到功能，需要把中间信息与独立功能标签连接起来。"
+      },
+      "distal": {
+        "label": "相距数百个碱基，仍能影响翻译吗？",
+        "source": "Gill 等 · Molecular Cell · 2026.09.08",
+        "title": "Long-range mRNA folding shapes expression and sequence of bacterial genes",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42710496/",
+        "date": "2026-09-08",
+        "preprint": false,
+        "how": "作者在细菌 mRNA 上考察远处序列与翻译起始区域的结构联系，并比较相应的表达和降解变化。",
+        "result": "在所研究的细菌系统中，一些相距数百个核苷酸的序列通过长程配对影响核糖体进入，并改变 mRNA 的稳定性与表达。",
+        "limit": "这是特定调控系统的实验证据。它不能说明任一远处输入对神经网络的影响都对应真实长程配对。",
+        "tie": "为 Lennart 的长期目标提供了一个功能实例。即使局部序列本身没有改变，它能否被识别仍可能取决于远处序列。"
+      },
+      "occupancy": {
+        "label": "结构、蛋白占据与 RNA 降解能否连起来？",
+        "source": "Thurm 等 · Nucleic Acids Research · 2026.10.24",
+        "title": "Structural probing of RNA hairpins quantifies protein occupancy on RNA and links it to function in human cells",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42960510/",
+        "date": "2026-10-24",
+        "preprint": false,
+        "how": "在人细胞中研究约 1,600 个发卡，利用 DMS 探测比较折叠、蛋白结合及其后续功能。",
+        "result": "在研究的发卡与蛋白系统中，正确折叠对识别很重要。由读数估计的蛋白占据比例还能预测特定体系中的 RNA 降解效率。",
+        "limit": "该联系有特定的蛋白和细胞背景。不能把单个位点的体外 2A3 变化直接换算成降解或结合变化。",
+        "tie": "这说明怎样让反应性信息接近功能问题。需要在同一系统内把结构读数、蛋白结合和最终效应分别测出来。"
+      },
+      "rhoagent": {
+        "label": "RhoAgent · 把设计结果交给功能实验检验",
+        "source": "Huang 等 · Nature Biotechnology · 2026.11.19",
+        "title": "Programmable functional RNA design with a virtual scientist",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43058249/",
+        "date": "2026-11-19",
+        "preprint": false,
+        "how": "生成模型参考碱基相互作用和功能基序提出 RNA 候选，再利用实验反馈改进设计。",
+        "result": "在一个核酶案例中，作者报告最佳候选的切割效率相对于专家截短版本最高约为 6 倍。研究还测量了适配体的荧光表现。",
+        "limit": "这个倍数来自特定参照和核酶。它没有度量普遍的结构预测精度，也没有验证跨片段响应。",
+        "tie": "若能预测哪些周围序列会扰乱局部功能结构，未来才有机会筛选更稳定的设计。这个联系仍待实验证实。"
+      },
+      "pythia": {
+        "label": "Pythia · 怎样区分序列偏好与结构影响？",
+        "source": "Karimzadeh 等 · bioRxiv · 2026.10.29 · 预印本",
+        "title": "A high-resolution protein-RNA binding atlas for structure-aware interaction prediction and post-transcriptional regulatory modeling",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42990246/",
+        "date": "2026-10-29",
+        "preprint": true,
+        "how": "团队建立 67 种 RNA 结合蛋白的结合图谱，训练结构感知模型，再针对 5 种蛋白比较预计保留或破坏结构的序列变化。",
+        "result": "作者用细胞中的结合实验检验模型对序列和结构贡献的分解，并验证了部分等位变异对应的结合变化。",
+        "limit": "对照按预测结构分组，终点是蛋白结合。它与 Lennart 的 2A3 读数不能互换，也不说明每条序列的结构都已单独测定。",
+        "tie": "同样的核心思路是先区分改变的类型，再看同一类变化能否引起一致响应。"
+      },
+      "smprobe": {
+        "label": "sm-PORE-cupine · 细胞里的 RNA 只有一种折叠吗？",
+        "source": "Wang 等 · Nature Methods · 2026.04.24",
+        "title": "Direct RNA sequencing and signal alignment reveal RNA structure ensembles in a eukaryotic cell",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42032065/",
+        "date": "2026-04-24",
+        "preprint": false,
+        "how": "结合单分子直接 RNA 测序和信号比对，区分不同转录本以及同一转录本内的多种结构状态。",
+        "result": "作者在真核细胞的转录组中看到结构多样性与翻译效率、降解相关，并用报告实验核查了部分翻译变化。",
+        "limit": "统计上区分不同构象，需要分子层面的信息。群体平均的单个读数没有这样的分辨率。",
+        "tie": "若多个状态混在一起，平均反应性的小变化可能对应不同情况。需先检验读数能否重复，再讨论其结构含义。"
+      },
+      "rfd": {
+        "date": "2026-12-07",
+        "preprint": false,
+        "label": "RFDpoly · 如何检验模型设计出的新折叠？",
+        "title": "De novo design of RNA and nucleoprotein complexes",
+        "source": "Favor 等 · Nature Methods · 2026.12.07",
+        "url": "https://www.nature.com/articles/s41592-026-03340-2",
+        "how": "作者用生成模型提出新折叠，用包括 RibonanzaNet 在内的预测工具筛选候选，再用 SHAPE 测量和电子显微镜观察核查结构。",
+        "result": "部分候选形成了目标 RNA 折叠。研究还用晶体结构检验了一个蛋白和核酸组装体的设计。",
+        "limit": "通过预测筛选的候选不代表任意 RNA。结构达到目标，也不保证具有特定生物功能。",
+        "tie": "RibonanzaNet 帮忙筛选过的候选可以说明某些结构能实现。直接在入选候选上评价同一个模型，会受到筛选条件的影响。"
+      },
+      "pause": {
+        "date": "2026-12-07",
+        "preprint": false,
+        "label": "Chauvier 等 · 同一条 RNA 的形成过程也会影响识别吗？",
+        "title": "Transcriptional pausing creates kinetic checkpoints for riboswitch regulation",
+        "source": "Chauvier 等 · Nature Chemical Biology · 2026.12.07",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43149845/",
+        "how": "作者用单分子荧光观察一个正在转录的核糖开关怎样识别转运 RNA，比较转录进程、折叠次序与结合稳定性。",
+        "result": "在该系统中，转录暂停有助于稳定结合，影响后续转录能否继续。相同的最终序列并没有完整记录它形成的过程。",
+        "limit": "这里直接观察了共转录过程。比较独立制备的重叠片段不能还原一条分子随时间生长的轨迹。",
+        "tie": "Lennart 目前检验的是片段覆盖范围改变后的响应。它可以启发关于折叠过程的问题，但暂时不能解释共转录动力学。"
+      }
+    },
+    "updated": "2026-12-20",
+    "comparisons": {
+      "pairs": {
+        "title": "同类与混合改变的反应一致性",
+        "metric": "响应之间的相关系数 r",
+        "series": [
+          {
+            "name": "第一套窗口组合 · 已考虑位置和报告的测量误差",
+            "items": [
+              [
+                "两次保留茎",
+                0.23
+              ],
+              [
+                "两次移除原伙伴",
+                null
+              ],
+              [
+                "混合改变",
+                0.15
+              ]
+            ]
+          },
+          {
+            "name": "第二套窗口组合 · 可比较三种情况",
+            "items": [
+              [
+                "两次保留茎",
+                0.31
+              ],
+              [
+                "两次移除原伙伴",
+                0.25
+              ],
+              [
+                "混合改变",
+                0.05
+              ]
+            ]
+          }
+        ],
+        "foot": "r 衡量两次变化的响应有多一致，不能当作模型准确率。横条范围为 0 到 1，缺项表示未报告。两套组合的各组样本量与置信区间尚未报告。"
+      }
+    }
+  }
+}
